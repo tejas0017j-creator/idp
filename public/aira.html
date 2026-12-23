@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AIRA 3D Physical Twin · Standalone Mirror</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Outfit:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #07111B;
+      --surface: #101F2C;
+      --accent: #69E6D1;
+      --accent-2: #78B7FF;
+      --text: #F3F7FA;
+      --text-muted: #9DB2C1;
+      --border: rgba(157, 195, 218, 0.15);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at 50% 30%, #0d2030 0%, #07111B 70%, #04080c 100%);
+      color: var(--text);
+      font-family: system-ui, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .hud {
+      position: absolute;
+      top: 20px;
+      left: 24px;
+      right: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 13px;
+      z-index: 20;
+      pointer-events: none;
+    }
+    .hud * { pointer-events: auto; }
+    .badge {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(16, 31, 44, 0.85);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+    }
+    .back-btn {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(16, 31, 44, 0.85);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .back-btn:hover { color: var(--text); border-color: var(--accent); }
+    #canvas-container {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .controls {
+      position: absolute;
+      bottom: 24px;
+      display: flex;
+      gap: 12px;
+      background: rgba(16, 31, 44, 0.9);
+      border: 1px solid var(--border);
+      padding: 10px 16px;
+      border-radius: 999px;
+      backdrop-filter: blur(12px);
+      z-index: 20;
+      font-family: 'IBM Plex Mono', monospace;
+    }
+    .btn {
+      background: #142735;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 12px;
+      font-family: inherit;
+      transition: all 0.2s;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn.active { background: rgba(255, 115, 131, 0.2); border-color: #FF7383; color: #FF7383; }
+  </style>
+</head>
+<body>
+  <div class="hud">
+    <div class="badge">
+      <span class="badge-dot"></span>
+      <span>AIRA ROBOT PHYSICAL TWIN · 2-DOF GAZE</span>
+    </div>
+    <a href="/" class="back-btn">← Back to Hero & Dashboard</a>
+  </div>
+
+  <div id="canvas-container">
+    <canvas id="robot-canvas"></canvas>
+  </div>
+
+  <div class="controls">
+    <button class="btn" id="nodBtn">Nod Affirmative</button>
+    <button class="btn" id="panLeftBtn">Pan Left</button>
+    <button class="btn" id="panRightBtn">Pan Right</button>
+    <button class="btn" id="centerBtn">Center Gaze</button>
+    <button class="btn" id="muteBtn">Physical Airgap Mute</button>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+    import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
+
+    const canvas = document.getElementById('robot-canvas');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(36, window.innerWidth / window.innerHeight, 0.1, 50);
+    camera.position.set(0, 1.2, 5.5);
+
+    const controls = new OrbitControls(camera, canvas);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.05;
+    controls.minDistance = 3.5;
+    controls.maxDistance = 8;
+    controls.target.set(0, 0.8, 0);
+
+    // Lighting
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.7);
+    scene.add(ambientLight);
+    const cyanLight = new THREE.DirectionalLight(0x69E6D1, 2.0);
+    cyanLight.position.set(-3, 4, 4);
+    scene.add(cyanLight);
+    const blueLight = new THREE.DirectionalLight(0x78B7FF, 1.8);
+    blueLight.position.set(3, 2, -2);
+    scene.add(blueLight);
+
+    // Robot Materials
+    const eggWhite = new THREE.MeshPhysicalMaterial({
+      color: 0xf0f7f6,
+      roughness: 0.18,
+      metalness: 0.05,
+      clearcoat: 0.8,
+    });
+    const tealMat = new THREE.MeshStandardMaterial({
+      color: 0x00c8b4,
+      roughness: 0.3,
+      metalness: 0.1,
+    });
+    const darkFace = new THREE.MeshBasicMaterial({ color: 0x030806 });
+    const cyanEye = new THREE.MeshStandardMaterial({
+      color: 0x00ffee,
+      emissive: 0x00c8b4,
+      emissiveIntensity: 1.5,
+      roughness: 0.2,
+    });
+    const whiteEyeGlint = new THREE.MeshBasicMaterial({ color: 0xffffff });
+
+    const robotGroup = new THREE.Group();
+    scene.add(robotGroup);
+
+    // Base Pedestal
+    const baseGeo = new THREE.CylinderGeometry(0.7, 0.85, 0.28, 48);
+    const base = new THREE.Mesh(baseGeo, eggWhite);
+    base.position.y = -0.14;
+    robotGroup.add(base);
+
+    // Body
+    const bodyGeo = new THREE.SphereGeometry(0.75, 48, 48);
+    const body = new THREE.Mesh(bodyGeo, eggWhite);
+    body.position.y = 0.65;
+    body.scale.set(0.9, 0.95, 0.88);
+    robotGroup.add(body);
+
+    // Head Pivot Group
+    const headPivot = new THREE.Group();
+    headPivot.position.set(0, 1.45, 0);
+    robotGroup.add(headPivot);
+
+    // Head Chassis (Egg Shape)
+    const headGeo = new THREE.SphereGeometry(0.72, 48, 48);
+    const head = new THREE.Mesh(headGeo, eggWhite);
+    head.scale.set(1.0, 1.08, 0.96);
+    headPivot.add(head);
+
+    // Left & Right Teal Ears
+    const earGeo = new THREE.CapsuleGeometry(0.12, 0.28, 16, 24);
+    const earL = new THREE.Mesh(earGeo, tealMat);
+    earL.position.set(-0.72, 0.05, 0);
+    headPivot.add(earL);
+    const earR = new THREE.Mesh(earGeo, tealMat);
+    earR.position.set(0.72, 0.05, 0);
+    headPivot.add(earR);
+
+    // Antenna on top
+    const antennaStem = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.22, 16), tealMat);
+    antennaStem.position.set(0, 0.82, 0);
+    headPivot.add(antennaStem);
+    const antennaBall = new THREE.Mesh(new THREE.SphereGeometry(0.08, 16, 16), cyanEye);
+    antennaBall.position.set(0, 0.95, 0);
+    headPivot.add(antennaBall);
+
+    // Face Screen Bezel
+    const bezelGeo = new THREE.SphereGeometry(0.55, 32, 32);
+    const bezel = new THREE.Mesh(bezelGeo, tealMat);
+    bezel.position.set(0, 0, 0.35);
+    bezel.scale.set(0.9, 0.75, 0.45);
+    headPivot.add(bezel);
+
+    // Face Screen Inner (OLED)
+    const screenGeo = new THREE.SphereGeometry(0.52, 32, 32);
+    const screen = new THREE.Mesh(screenGeo, darkFace);
+    screen.position.set(0, 0, 0.38);
+    screen.scale.set(0.85, 0.7, 0.45);
+    headPivot.add(screen);
+
+    // Eyes
+    const eyeGeo = new THREE.SphereGeometry(0.13, 24, 24);
+    const leftEye = new THREE.Mesh(eyeGeo, cyanEye);
+    leftEye.position.set(-0.19, 0.05, 0.6);
+    headPivot.add(leftEye);
+
+    const rightEye = new THREE.Mesh(eyeGeo, cyanEye);
+    rightEye.position.set(0.19, 0.05, 0.6);
+    headPivot.add(rightEye);
+
+    // Eye Glints
+    const glintGeo = new THREE.SphereGeometry(0.035, 12, 12);
+    const glintL = new THREE.Mesh(glintGeo, whiteEyeGlint);
+    glintL.position.set(-0.16, 0.08, 0.7);
+    headPivot.add(glintL);
+    const glintR = new THREE.Mesh(glintGeo, whiteEyeGlint);
+    glintR.position.set(0.22, 0.08, 0.7);
+    headPivot.add(glintR);
+
+    // State
+    let isMuted = false;
+    let targetPan = 0;
+    let targetTilt = 0;
+    let isNodding = false;
+    let nodProgress = 0;
+
+    // Controls
+    document.getElementById('nodBtn').onclick = () => { isNodding = true; nodProgress = 0; };
+    document.getElementById('panLeftBtn').onclick = () => { targetPan = Math.min(0.6, targetPan + 0.25); };
+    document.getElementById('panRightBtn').onclick = () => { targetPan = Math.max(-0.6, targetPan - 0.25); };
+    document.getElementById('centerBtn').onclick = () => { targetPan = 0; targetTilt = 0; };
+    const muteBtn = document.getElementById('muteBtn');
+    muteBtn.onclick = () => {
+      isMuted = !isMuted;
+      muteBtn.classList.toggle('active', isMuted);
+      muteBtn.textContent = isMuted ? 'AIRGAP MUTE: CUT (SAFE)' : 'Physical Airgap Mute';
+      if (isMuted) {
+        cyanEye.color.setHex(0xFF7383);
+        cyanEye.emissive.setHex(0xFF7383);
+        leftEye.scale.set(1, 0.15, 1);
+        rightEye.scale.set(1, 0.15, 1);
+      } else {
+        cyanEye.color.setHex(0x00ffee);
+        cyanEye.emissive.setHex(0x00c8b4);
+        leftEye.scale.set(1, 1, 1);
+        rightEye.scale.set(1, 1, 1);
+      }
+    };
+
+    // Resize
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    // Animation Loop
+    const clock = new THREE.Clock();
+    function animate() {
+      requestAnimationFrame(animate);
+      const delta = clock.getDelta();
+      const time = clock.getElapsedTime();
+
+      // Gentle idle breathing
+      body.position.y = 0.65 + Math.sin(time * 1.5) * 0.015;
+      headPivot.position.y = 1.45 + Math.sin(time * 1.5) * 0.015;
+
+      // Nod animation
+      if (isNodding) {
+        nodProgress += delta * 7;
+        headPivot.rotation.x = Math.sin(nodProgress) * 0.3;
+        if (nodProgress >= Math.PI * 2) {
+          isNodding = false;
+          headPivot.rotation.x = 0;
+        }
+      } else {
+        headPivot.rotation.y += (targetPan - headPivot.rotation.y) * 0.1;
+        headPivot.rotation.x += (targetTilt - headPivot.rotation.x) * 0.1;
+      }
+
+      controls.update();
+      renderer.render(scene, camera);
+    }
+    animate();
+  </script>
+</body>
+</html>

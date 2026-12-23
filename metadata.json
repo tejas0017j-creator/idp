@@ -1,0 +1,6 @@
+{
+  "name": "Privacy-Aware Contextual Physical AI Assistant",
+  "description": "A low-cost stationary desktop AI robot acting as a privacy-first, context-aware physical interface between a user, digital workspace, and environment.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

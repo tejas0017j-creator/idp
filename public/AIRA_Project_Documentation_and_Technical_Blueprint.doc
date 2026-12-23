@@ -1,0 +1,278 @@
+<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+<head>
+<meta charset='utf-8'>
+<title>AIRA — Comprehensive Project Documentation & Technical Blueprint</title>
+<!--[if gte mso 9]>
+<xml>
+<w:WordDocument>
+<w:View>Print</w:View>
+<w:Zoom>100</w:Zoom>
+<w:DoNotOptimizeForBrowser/>
+</w:WordDocument>
+</xml>
+<![endif]-->
+<style>
+body {
+  font-family: 'Calibri', 'Segoe UI', Arial, sans-serif;
+  font-size: 11pt;
+  line-height: 1.5;
+  color: #1a1a1a;
+  margin: 1.0in;
+}
+h1 {
+  font-size: 22pt;
+  color: #0f3d3e;
+  border-bottom: 2pt solid #0f3d3e;
+  padding-bottom: 6pt;
+  margin-top: 18pt;
+  margin-bottom: 12pt;
+  font-weight: 700;
+}
+h2 {
+  font-size: 15pt;
+  color: #164e63;
+  border-bottom: 1pt solid #cbd5e1;
+  padding-bottom: 4pt;
+  margin-top: 16pt;
+  margin-bottom: 8pt;
+  font-weight: 600;
+}
+h3 {
+  font-size: 12.5pt;
+  color: #0369a1;
+  margin-top: 12pt;
+  margin-bottom: 6pt;
+  font-weight: 600;
+}
+p {
+  margin-top: 0;
+  margin-bottom: 8pt;
+  text-align: justify;
+}
+.lead {
+  font-size: 12pt;
+  color: #334155;
+  font-style: italic;
+  margin-bottom: 14pt;
+}
+.callout {
+  background-color: #f0fdf4;
+  border-left: 4pt solid #16a34a;
+  padding: 10pt 14pt;
+  margin: 12pt 0;
+  font-size: 10.5pt;
+}
+.warning-box {
+  background-color: #fffbeb;
+  border-left: 4pt solid #f59e0b;
+  padding: 10pt 14pt;
+  margin: 12pt 0;
+  font-size: 10.5pt;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 12pt 0;
+  font-size: 10pt;
+}
+table, th, td {
+  border: 1pt solid #94a3b8;
+}
+th {
+  background-color: #0f3d3e;
+  color: #ffffff;
+  padding: 6pt 8pt;
+  text-align: left;
+  font-weight: 600;
+}
+td {
+  padding: 5pt 8pt;
+  vertical-align: top;
+}
+tr:nth-child(even) {
+  background-color: #f8fafc;
+}
+code {
+  font-family: 'Consolas', 'Courier New', monospace;
+  background-color: #f1f5f9;
+  padding: 2pt 4pt;
+  font-size: 9.5pt;
+  color: #0f172a;
+}
+pre {
+  background-color: #0f172a;
+  color: #e2e8f0;
+  padding: 10pt;
+  border-radius: 4pt;
+  font-family: 'Consolas', monospace;
+  font-size: 9pt;
+  overflow: auto;
+}
+.badge {
+  display: inline-block;
+  padding: 2pt 6pt;
+  font-size: 8.5pt;
+  font-weight: bold;
+  border-radius: 3pt;
+  background-color: #e2e8f0;
+  color: #334155;
+}
+.badge-tier1 { background-color: #dcfce7; color: #166534; }
+.badge-tier2 { background-color: #e0f2fe; color: #075985; }
+.badge-tier3 { background-color: #fef3c7; color: #92400e; }
+.badge-tier4 { background-color: #fee2e2; color: #991b1b; }
+.footer {
+  margin-top: 30pt;
+  border-top: 1pt solid #cbd5e1;
+  padding-top: 8pt;
+  font-size: 9pt;
+  color: #64748b;
+  text-align: center;
+}
+</style>
+</head>
+<body>
+
+<h1>AIRA: Privacy-Aware Contextual Physical AI Assistant</h1>
+<p class="lead">Comprehensive Engineering Design, Architectural Blueprint, and Academic Defense Reference for Personal Workspaces</p>
+<p><strong>Document Version:</strong> 3.4.0 (Production Reference) &bull; <strong>Date:</strong> September 2026 &bull; <strong>System Target:</strong> Stationary Desktop Physical AI Interface</p>
+
+<div class="callout">
+<strong>Executive Summary:</strong> AIRA represents an empirical investigation into non-visual, multimodal contextual awareness for personal workspaces. Fusing low-compute environmental telemetry (Time-of-Flight, lux, sound pressure envelope, and temperature) with non-invasive OS desktop focus state, AIRA mathematically arbitrates an Assistance Priority Score (APS) to proactively intervene only when interruptibility allows—entirely eliminating cameras and continuous audio streaming.
+</div>
+
+<h2>1. System Architecture & Split-Core Topology</h2>
+<p>The system establishes a clean partition between deterministic hardware management and cognitive contextual arbitration:</p>
+<ul>
+  <li><strong>ESP32-S3 Microcontroller (Real-Time Physical Core):</strong> Samples I2C environmental sensors at 10 Hz, executes analog audio RMS decibel conversion, enforces smooth cubic-bezier servo trajectory interpolation, and oversees the physical double-pole single-throw (DPST) hardware microphone isolation switch.</li>
+  <li><strong>Local Host Daemon (Desktop / RPi5 Cognitive Core):</strong> Inspects local desktop foreground process executable categories without reading window titles or keystrokes, calculates the Assistance Priority Score (APS), evaluates the deterministic Finite-State Machine, and gates structured JSON queries to the language model.</li>
+</ul>
+
+<h2>2. Hardware Bill of Materials (BOM)</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Component</th>
+      <th>Functional Purpose</th>
+      <th>Qty</th>
+      <th>Cost (INR)</th>
+      <th>Cost (USD)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>ESP32-S3-DevKitC-1 (N16R8)</td>
+      <td>Dual-Core Tensilica Xtensa @ 240MHz, USB-CDC Native</td>
+      <td>1</td>
+      <td>₹950</td>
+      <td>$11.40</td>
+    </tr>
+    <tr>
+      <td>VL53L1X Time-of-Flight Sensor</td>
+      <td>Millimeter Ranging & Absolute Occupancy Detection</td>
+      <td>1</td>
+      <td>₹480</td>
+      <td>$5.75</td>
+    </tr>
+    <tr>
+      <td>BH1750 Ambient Lux Sensor</td>
+      <td>Human CIE Photopic Eye Curve Light Ergonomics</td>
+      <td>1</td>
+      <td>₹180</td>
+      <td>$2.15</td>
+    </tr>
+    <tr>
+      <td>Sensirion SHT40 Sensor</td>
+      <td>Precision Temperature (&plusmn;0.1°C) and Humidity (&plusmn;1.5%)</td>
+      <td>1</td>
+      <td>₹350</td>
+      <td>$4.20</td>
+    </tr>
+    <tr>
+      <td>MAX4466 Analog Mic Breakout</td>
+      <td>Sound Pressure Level (SPL) Decibel RMS Estimation</td>
+      <td>1</td>
+      <td>₹220</td>
+      <td>$2.65</td>
+    </tr>
+    <tr>
+      <td>TowerPro SG90 Mini Servos</td>
+      <td>2-DoF Neck Gimbal (Pan -75°..+75°, Tilt -30°..+45°)</td>
+      <td>2</td>
+      <td>₹260</td>
+      <td>$3.10</td>
+    </tr>
+    <tr>
+      <td>0.96" SSD1306 I2C OLED</td>
+      <td>Glanceable Micro-Display for Expressive Eyes & Icons</td>
+      <td>1</td>
+      <td>₹250</td>
+      <td>$3.00</td>
+    </tr>
+    <tr>
+      <td>WS2812B 8-Pixel RGB Ring</td>
+      <td>Peripheral Notification State & Audio Activity Feedback</td>
+      <td>1</td>
+      <td>₹180</td>
+      <td>$2.15</td>
+    </tr>
+    <tr>
+      <td>DPST Toggle Switch</td>
+      <td>Physical Airgap Disconnect for Microphone Power & Output</td>
+      <td>1</td>
+      <td>₹40</td>
+      <td>$0.50</td>
+    </tr>
+    <tr>
+      <td>5V 3A Regulated PSU & Chassis</td>
+      <td>Clean Actuator Power Rail & University 3D Print Base</td>
+      <td>1</td>
+      <td>₹950</td>
+      <td>$11.40</td>
+    </tr>
+    <tr style="font-weight:bold; background-color:#e2e8f0;">
+      <td colspan="3">Total Hardware Investment</td>
+      <td>₹4,160 INR</td>
+      <td>$49.90 USD</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>3. Mathematical Context Model & Decision Arbitration Engine</h2>
+<p>Context is modeled as a normalized 4-dimensional vector evaluated at 2.0 Hz:</p>
+<pre>Context(t) = &lang; UserState, DeviceState, EnvironmentalState, TemporalState &rang;</pre>
+<p>The Assistance Priority Score (APS) dynamically determines whether the agent is permitted to intervene:</p>
+<pre>APS = 0.35 &times; Urgency + 0.25 &times; Relevance + 0.15 &times; Confidence - 0.25 &times; CognitiveLoad</pre>
+
+<h3>Intervention Tiers:</h3>
+<ul>
+  <li><strong>Tier A (APS &ge; 0.85):</strong> Audible vocal synthesis, physical head movement toward user, LED amber pulse. Triggered only when urgency outweighs deep cognitive focus (e.g. meeting in 2 minutes).</li>
+  <li><strong>Tier B (0.60 &le; APS &lt; 0.85):</strong> Silent visual notification via OLED micro-icon and subtle teal breathing LED ring. Zero vocal sound; head remains unactuated.</li>
+  <li><strong>Tier C (APS &lt; 0.60):</strong> Complete suppression. Telemetry is logged to local SQLite audit log; user task focus is protected from disruption.</li>
+</ul>
+
+<div class="warning-box">
+<strong>Deterministic Safety Constraint:</strong> The cognitive language model has zero direct control over hardware pins or PWM duty cycles. It produces structured JSON payloads validated against a static JSON schema. If validation fails or APS is insufficient, the payload is discarded without physical side effects.
+</div>
+
+<h2>4. Privacy-by-Design Architecture & Threat Mitigation</h2>
+<ol>
+  <li><strong>Zero-Camera Guarantee:</strong> No visual imaging sensors exist on the hardware. All spatial presence relies on Time-of-Flight photon ranging.</li>
+  <li><strong>Hardware-Switched Audio Airgap:</strong> A physical DPST switch physically disconnects the microphone's analog output and power rail. A dedicated GPIO detects this state to park the servos in a downward "sleep" posture.</li>
+  <li><strong>Local Metadata Minimization:</strong> The desktop background agent collects only high-level process classifications (e.g., "DEVELOPMENT", "COMMUNICATION", "IDLE") and discards document titles, URLs, and keystrokes.</li>
+</ol>
+
+<h2>5. Academic Evaluation & Experimental Design</h2>
+<p>The experimental research evaluates whether physical contextual assistance reduces disruption in personal workspaces:</p>
+<ul>
+  <li><strong>Research Question 1:</strong> Does multimodal physical/digital contextual arbitration reduce unwarranted workspace interruptions compared to static desktop popups?</li>
+  <li><strong>Research Question 2:</strong> Can non-visual presence sensing achieve user availability inference comparable to camera-based equivalents?</li>
+  <li><strong>Evaluation Metrics:</strong> Task Resumption Lag (seconds), Notification Acknowledgment Rate, NASA-TLX Cognitive Workload Survey, and SASSI System Trust Metric across 30 participants under a balanced Latin Square protocol.</li>
+</ul>
+
+<div class="footer">
+AIRA Project Blueprint &bull; Designed for Academic Rigor, Hardware Reliability, and Privacy Verification &bull; Ready for Export to Word / PDF
+</div>
+
+</body>
+</html>
